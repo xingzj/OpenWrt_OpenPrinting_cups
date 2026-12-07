@@ -27,7 +27,7 @@ PKG_BUILD_DIR:=$(BUILD_DIR)/$(PKG_NAME)-$(PKG_VERSION)
 CUPS_MM:=$(firstword $(subst ., ,$(PKG_VERSION))).$(word 2,$(subst ., ,$(PKG_VERSION)))
 CUPS_WITH_LANGUAGES:=$(if $(filter 2.4,$(CUPS_MM)),zh_CN,zh_CN zh_TW)
 CUPS_USE_OVERLAY:=$(filter 2.4,$(CUPS_MM))
-CUPS_DNSSD_CONFIGURE:=--disable-dnssd --disable-avahi
+CUPS_DNSSD_CONFIGURE:=--enable-dnssd --enable-avahi
 endif
 
 PKG_LICENSE:=Apache-2.0
@@ -101,7 +101,7 @@ endef
 
 CONFIGURE_ARGS += \
     --libdir=/usr/lib \
-    --disable-dbus \
+    --enable-dbus \
     --disable-launchd \
     --disable-systemd \
     --with-cups-user=lp \
